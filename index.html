@@ -26,17 +26,17 @@
         <!-- Center: Parchment Chapter Scroll, Progression Nodes & Timer -->
         <div class="top-center-scroll">
           <div class="scroll-title-row">
-            <span id="chapter-title" class="chapter-title">Chapter 1: Outskirts of the Abyss</span>
+            <span id="chapter-title" class="chapter-title">Chapter 1: Outskirts of the Crypt</span>
           </div>
           <div class="progress-track-row">
             <div class="stage-nodes" id="stage-nodes">
-              <div class="stage-node active" data-stage="0" title="Stage 1: Shadow Hound">1</div>
+              <div class="stage-node active" data-stage="0" title="Stage 1: Cursed Skeleton">1</div>
               <div class="stage-connector"></div>
-              <div class="stage-node" data-stage="1" title="Stage 2: Obsidian Gargoyle">2</div>
+              <div class="stage-node" data-stage="1" title="Stage 2: Magma Shell Crab">2</div>
               <div class="stage-connector"></div>
-              <div class="stage-node" data-stage="2" title="Stage 3: Abyssal Warlock">3</div>
+              <div class="stage-node" data-stage="2" title="Stage 3: Abyssal Skeleton Mage">3</div>
               <div class="stage-connector"></div>
-              <div class="stage-node boss-node" data-stage="3" title="Final Boss: Demon King">👑</div>
+              <div class="stage-node boss-node" data-stage="3" title="Final Boss: Shadow Brute & Serpent">👑</div>
             </div>
             <div class="hud-counters">
               <div class="hud-pill timer-pill" title="Remaining Time">
@@ -51,109 +51,225 @@
           </div>
         </div>
 
-        <!-- Right: Enemy Name, Hearts & Status Badges -->
+        <!-- Right: Enemy Name, HP Bar, Status Badges & Mini Sandbox Trigger -->
         <div class="top-side enemy-top-panel">
           <div class="name-row enemy-name-row">
             <div id="enemy-status-list" class="status-badges"></div>
-            <span id="enemy-name-display" class="enemy-name-text">Shadow War Hound</span>
+            <span id="enemy-name-display" class="enemy-name-text">Cursed Skeleton</span>
+            <button id="btn-toggle-sandbox" class="btn-top-sandbox" title="Open Educineva Teacher Sandbox Simulator">
+              🧪 Sandbox
+            </button>
           </div>
           <div class="enemy-hp-row">
             <div class="enemy-hp-bar-outer">
               <div id="enemy-hp-bar-fill" class="enemy-hp-bar-fill" style="width: 100%;"></div>
-              <span id="enemy-hp-text" class="enemy-hp-text">60 / 60 HP</span>
+              <span id="enemy-hp-text" class="enemy-hp-text">43 / 43 HP</span>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- ================= UPPER BATTLE ARENA (STAGE) ================= -->
+      <!-- ================= UPPER BATTLE ARENA (100% UNOBSTRUCTED STAGE) ================= -->
       <section id="battle-arena" class="battle-arena">
-        <!-- Parallax Background Layers -->
-        <div class="bg-sky"></div>
-        <div class="bg-mountains"></div>
-        <div class="bg-pillars">
-          <!-- Center Statue & Greek/Fantasy Urns homage -->
-          <div class="stage-monument">
-            <svg viewBox="0 0 220 190" class="monument-svg">
-              <defs>
-                <linearGradient id="statueGold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#d6c79c"/>
-                  <stop offset="100%" stop-color="#78683a"/>
-                </linearGradient>
-              </defs>
-              <!-- Stone Pedestal & Ancient Guardian Statue -->
-              <rect x="65" y="145" width="90" height="38" rx="4" fill="url(#statueGold)" stroke="#3f361d" stroke-width="3"/>
-              <path d="M75 75 Q110 55 145 75 L135 145 H85 Z" fill="url(#statueGold)" stroke="#3f361d" stroke-width="3"/>
-              <circle cx="110" cy="52" r="20" fill="url(#statueGold)" stroke="#3f361d" stroke-width="3"/>
-              <path d="M60 32 Q110 5 160 32 Q135 52 110 46 Q85 52 60 32 Z" fill="#a39058" stroke="#3f361d" stroke-width="3"/>
-              <!-- Decorative Amphora Vases -->
-              <g transform="translate(22, 118)">
-                <ellipse cx="20" cy="36" rx="16" ry="22" fill="#7f1d1d" stroke="#1c1917" stroke-width="2.5"/>
-                <rect x="13" y="8" width="14" height="12" fill="#991b1b" stroke="#1c1917" stroke-width="2"/>
-                <path d="M12 14 C2 14, 2 32, 10 34 M28 14 C38 14, 38 32, 30 34" fill="none" stroke="#1c1917" stroke-width="3"/>
-              </g>
-              <g transform="translate(158, 118)">
-                <ellipse cx="20" cy="36" rx="16" ry="22" fill="#7f1d1d" stroke="#1c1917" stroke-width="2.5"/>
-                <rect x="13" y="8" width="14" height="12" fill="#991b1b" stroke="#1c1917" stroke-width="2"/>
-                <path d="M12 14 C2 14, 2 32, 10 34 M28 14 C38 14, 38 32, 30 34" fill="none" stroke="#1c1917" stroke-width="3"/>
-              </g>
-            </svg>
-          </div>
-        </div>
-        <div class="bg-ground"></div>
+        <!-- Rich Illustrated SVG Fantasy & Ancient Greece Homage Backdrop -->
+        <div class="stage-backdrop-svg-wrapper">
+          <svg viewBox="0 0 1280 245" preserveAspectRatio="none" class="stage-backdrop-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#026aa7" />
+                <stop offset="55%" stop-color="#299fd8" />
+                <stop offset="82%" stop-color="#7dd3fc" />
+              </linearGradient>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0369a1" />
+                <stop offset="100%" stop-color="#075985" />
+              </linearGradient>
+              <linearGradient id="hillGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8c7a5b" />
+                <stop offset="60%" stop-color="#6b5b43" />
+                <stop offset="100%" stop-color="#4e4230" />
+              </linearGradient>
+              <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b86b28" />
+                <stop offset="45%" stop-color="#965015" />
+                <stop offset="100%" stop-color="#5c2d08" />
+              </linearGradient>
+              <linearGradient id="cypressGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#166534" />
+                <stop offset="50%" stop-color="#15803d" />
+                <stop offset="100%" stop-color="#052e16" />
+              </linearGradient>
+              <linearGradient id="statueStone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e7d8b1" />
+                <stop offset="55%" stop-color="#b8a472" />
+                <stop offset="100%" stop-color="#75663e" />
+              </linearGradient>
+              <linearGradient id="vaseBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#450a0a" />
+                <stop offset="45%" stop-color="#b91c1c" />
+                <stop offset="100%" stop-color="#280505" />
+              </linearGradient>
+            </defs>
 
-        <!-- Combatants Layer -->
+            <!-- 1. Sky -->
+            <rect width="1280" height="190" fill="url(#skyGrad)" class="svg-sky-rect" />
+
+            <!-- Soft Distant Clouds -->
+            <g fill="rgba(255,255,255,0.22)">
+              <ellipse cx="220" cy="48" rx="95" ry="18" />
+              <ellipse cx="270" cy="42" rx="65" ry="22" />
+              <ellipse cx="980" cy="52" rx="110" ry="16" />
+              <ellipse cx="1040" cy="45" rx="70" ry="20" />
+            </g>
+
+            <!-- 2. Deep Blue Mediterranean Sea Horizon -->
+            <rect x="0" y="126" width="1280" height="62" fill="url(#seaGrad)" />
+            <path d="M0 135 Q320 132 640 135 T1280 135" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" fill="none" />
+
+            <!-- 3. Left Coastal Mountain & Green Slopes (Homage to Bookworm Chapter 1) -->
+            <path d="M-20 185 L-20 75 Q65 82 140 105 Q250 138 395 168 L440 185 Z" fill="url(#hillGrad1)" />
+            <path d="M-10 185 L-10 115 Q90 122 185 150 Q260 168 350 185 Z" fill="#4d7c2b" opacity="0.65" />
+            <!-- Distant Right Island Hill -->
+            <path d="M910 178 Q1060 118 1290 155 L1290 185 Z" fill="#3f6212" opacity="0.7" />
+
+            <!-- 4. Left & Right Decorative Topiary Trees -->
+            <!-- Left Tree -->
+            <g transform="translate(35, 22)">
+              <rect x="34" y="110" width="14" height="58" fill="#5c3a21" />
+              <ellipse cx="41" cy="105" rx="38" ry="16" fill="#15803d" stroke="#052e16" stroke-width="2" />
+              <ellipse cx="41" cy="78" rx="30" ry="15" fill="#16a34a" stroke="#052e16" stroke-width="2" />
+              <ellipse cx="41" cy="52" rx="22" ry="14" fill="#22c55e" stroke="#052e16" stroke-width="2" />
+            </g>
+            <!-- Right Topiary Tree -->
+            <g transform="translate(1135, 38)">
+              <rect x="44" y="95" width="12" height="52" fill="#4a2e16" />
+              <circle cx="32" cy="96" r="20" fill="#15803d" stroke="#052e16" stroke-width="2" />
+              <circle cx="68" cy="96" r="20" fill="#15803d" stroke="#052e16" stroke-width="2" />
+              <circle cx="50" cy="84" r="24" fill="#16a34a" stroke="#052e16" stroke-width="2" />
+              <circle cx="50" cy="48" r="19" fill="#22c55e" stroke="#052e16" stroke-width="2" />
+            </g>
+
+            <!-- 5. Terracotta Stage Ground & Central Lush Grass Patch -->
+            <rect x="0" y="176" width="1280" height="70" fill="url(#groundGrad)" />
+            <path d="M0 176 H1280" stroke="#d97706" stroke-width="3" />
+            <!-- Subtle ground cobble/dirt texture ovals -->
+            <ellipse cx="210" cy="212" rx="85" ry="14" fill="rgba(0,0,0,0.16)" />
+            <ellipse cx="1050" cy="212" rx="95" ry="14" fill="rgba(0,0,0,0.16)" />
+            <!-- Central Green Grass Mound under Statue -->
+            <ellipse cx="640" cy="196" rx="185" ry="26" fill="#15803d" stroke="#14532d" stroke-width="2" />
+            <ellipse cx="640" cy="193" rx="155" ry="19" fill="#16a34a" />
+
+            <!-- 6. Four Tall Cypress Trees Behind Center Monument -->
+            <path d="M495 190 C482 120, 492 45, 508 14 C524 45, 534 120, 521 190 Z" fill="url(#cypressGrad)" />
+            <path d="M555 192 C544 130, 552 62, 566 32 C580 62, 588 130, 577 192 Z" fill="url(#cypressGrad)" />
+            <path d="M705 192 C694 130, 702 62, 716 32 C730 62, 738 130, 727 192 Z" fill="url(#cypressGrad)" />
+            <path d="M765 190 C752 120, 762 45, 778 14 C794 45, 804 120, 791 190 Z" fill="url(#cypressGrad)" />
+
+            <!-- 7. Central Atlas Titan Statue Holding the Celestial Boulder -->
+            <g transform="translate(565, 2)">
+              <!-- Stone Pedestal -->
+              <ellipse cx="75" cy="182" rx="52" ry="14" fill="url(#statueStone)" stroke="#4a3f23" stroke-width="2.5" />
+              <ellipse cx="75" cy="174" rx="44" ry="11" fill="#d8c79a" stroke="#4a3f23" stroke-width="2" />
+              <!-- Muscular Legs -->
+              <path d="M52 125 L46 172 L66 172 L68 132 Z" fill="url(#statueStone)" stroke="#4a3f23" stroke-width="2.5" />
+              <path d="M98 125 L104 172 L84 172 L82 132 Z" fill="url(#statueStone)" stroke="#4a3f23" stroke-width="2.5" />
+              <!-- Titan Torso & Arms Holding Globe -->
+              <path d="M44 68 L106 68 L96 128 L54 128 Z" fill="url(#statueStone)" stroke="#4a3f23" stroke-width="2.5" />
+              <path d="M44 74 L22 46 L36 22 L52 48" fill="none" stroke="url(#statueStone)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M106 74 L128 46 L114 22 L98 48" fill="none" stroke="url(#statueStone)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Bearded Greek Head -->
+              <circle cx="75" cy="58" r="18" fill="url(#statueStone)" stroke="#4a3f23" stroke-width="2.5" />
+              <!-- Celestial Boulder / Globe on Shoulders -->
+              <ellipse cx="75" cy="14" rx="56" ry="26" fill="#a69059" stroke="#4a3f23" stroke-width="2.5" />
+            </g>
+
+            <!-- 8. Four Greek Red-Figure Amphora Vases Flanking the Statue -->
+            <!-- Vase 1 (Far Left) -->
+            <g transform="translate(490, 122)">
+              <ellipse cx="22" cy="46" rx="18" ry="24" fill="url(#vaseBody)" stroke="#1c1917" stroke-width="2.5" />
+              <rect x="14" y="14" width="16" height="12" fill="#7f1d1d" stroke="#1c1917" stroke-width="2" />
+              <ellipse cx="22" cy="14" rx="11" ry="4" fill="#b91c1c" stroke="#1c1917" stroke-width="2" />
+              <path d="M13 20 C2 20, 2 40, 10 44 M31 20 C42 20, 42 40, 34 44" fill="none" stroke="#1c1917" stroke-width="3" />
+              <path d="M7 44 H37" stroke="#1c1917" stroke-width="4" stroke-dasharray="4 3" />
+            </g>
+            <!-- Vase 2 (Inner Left) -->
+            <g transform="translate(546, 134)">
+              <ellipse cx="22" cy="46" rx="18" ry="24" fill="url(#vaseBody)" stroke="#1c1917" stroke-width="2.5" />
+              <rect x="14" y="14" width="16" height="12" fill="#7f1d1d" stroke="#1c1917" stroke-width="2" />
+              <path d="M13 20 C2 20, 2 40, 10 44 M31 20 C42 20, 42 40, 34 44" fill="none" stroke="#1c1917" stroke-width="3" />
+              <path d="M7 44 H37" stroke="#1c1917" stroke-width="4" stroke-dasharray="4 3" />
+            </g>
+            <!-- Vase 3 (Inner Right) -->
+            <g transform="translate(692, 134)">
+              <ellipse cx="22" cy="46" rx="18" ry="24" fill="url(#vaseBody)" stroke="#1c1917" stroke-width="2.5" />
+              <rect x="14" y="14" width="16" height="12" fill="#7f1d1d" stroke="#1c1917" stroke-width="2" />
+              <path d="M13 20 C2 20, 2 40, 10 44 M31 20 C42 20, 42 40, 34 44" fill="none" stroke="#1c1917" stroke-width="3" />
+              <path d="M7 44 H37" stroke="#1c1917" stroke-width="4" stroke-dasharray="4 3" />
+            </g>
+            <!-- Vase 4 (Far Right) -->
+            <g transform="translate(748, 122)">
+              <ellipse cx="22" cy="46" rx="18" ry="24" fill="url(#vaseBody)" stroke="#1c1917" stroke-width="2.5" />
+              <rect x="14" y="14" width="16" height="12" fill="#7f1d1d" stroke="#1c1917" stroke-width="2" />
+              <path d="M13 20 C2 20, 2 40, 10 44 M31 20 C42 20, 42 40, 34 44" fill="none" stroke="#1c1917" stroke-width="3" />
+              <path d="M7 44 H37" stroke="#1c1917" stroke-width="4" stroke-dasharray="4 3" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Combatants Layer (Completely unobstructed!) -->
         <div class="combatants-layer">
-          <!-- Left: Little Hero -->
+          <!-- Left: Friendly Golden Chibi Knight -->
           <div class="fighter-slot hero-slot">
             <div id="hero-Buff-indicator" class="buff-aura hidden">⚡ 2x POWER</div>
-            <div id="hero-sprite-container" class="sprite-wrapper idle-anim"></div>
+            <div id="hero-sprite-container" class="sprite-wrapper"></div>
             <div id="hero-floating-text" class="floating-text-layer"></div>
           </div>
 
-          <!-- Center: Word Spelling Staging Banner & Combat FX -->
+          <!-- Center: Open Stage View for Projectiles & Combat Announcements Only -->
           <div class="center-staging-zone">
-            <!-- Active Spelled Word Banner -->
-            <div id="word-staging-board" class="word-staging-board">
-              <div id="spelled-tiles-row" class="spelled-tiles-row">
-                <span class="staging-placeholder">Type letters on keyboard or tap tiles below...</span>
-              </div>
-              <div id="word-preview-info" class="word-preview-info">
-                <span id="word-validity-badge" class="validity-badge neutral">Min 3 Letters</span>
-                <span id="word-damage-preview" class="damage-preview"></span>
-              </div>
-            </div>
-
-            <!-- Projectile & Slash FX Overlay -->
-            <div id="projectile-layer" class="projectile-layer"></div>
             <div id="combat-announcement" class="combat-announcement hidden"></div>
+            <div id="projectile-layer" class="projectile-layer"></div>
           </div>
 
-          <!-- Right: Demon Enemy -->
+          <!-- Right: Monster Opponent -->
           <div class="fighter-slot enemy-slot">
             <div class="enemy-intent-bubble" id="enemy-intent-bubble">
               <span class="intent-icon">⚔️</span>
-              <span id="enemy-intent-text">Savage Bite (1 ❤️)</span>
+              <span id="enemy-intent-text">Bone Slash (1 ❤️)</span>
             </div>
-            <div id="enemy-sprite-container" class="sprite-wrapper idle-anim"></div>
-            <div id="enemy-trait-banner" class="enemy-trait-banner">Weak to 4+ letter words</div>
+            <div id="enemy-sprite-container" class="sprite-wrapper"></div>
+            <div id="enemy-trait-banner" class="enemy-trait-banner">Undead Scout • Weak to 4+ letter words</div>
             <div id="enemy-floating-text" class="floating-text-layer"></div>
           </div>
         </div>
       </section>
 
+      <!-- ================= THEATER APRON WORD SPELLING BAR (BETWEEN STAGE & CURTAINS) ================= -->
+      <div class="stage-apron-bar">
+        <div id="word-staging-board" class="word-staging-board">
+          <div class="apron-left-label">📜 SPELLED WORD:</div>
+          <div id="spelled-tiles-row" class="spelled-tiles-row">
+            <span class="staging-placeholder">Type letters on keyboard or tap 4×4 tiles below...</span>
+          </div>
+          <div id="word-preview-info" class="word-preview-info">
+            <span id="word-validity-badge" class="validity-badge neutral">Ready to Type</span>
+            <span id="word-damage-preview" class="damage-preview"></span>
+          </div>
+        </div>
+      </div>
+
       <!-- ================= LOWER THEATER CURTAIN & 4x4 TILE GRID ================= -->
       <section class="lower-theater">
-        <!-- LEFT VELVET CURTAIN: 3 Treasures & Teacher Target Word Scroll -->
+        <!-- LEFT VELVET CURTAIN: 3 Treasures on Wooden Shelf & Target Word Scroll -->
         <div class="curtain-wing left-curtain">
-          <!-- 3 Treasure Pedestals (Homage to Bookworm Adventures left shelf) -->
+          <!-- 3 Treasure Pedestals on Authentic Wooden Beam Shelf -->
           <div class="pedestal-shelf">
             <div class="pedestal-item active" title="Hero's Valor Blade: +15% Base Sword Damage">
               <div class="pedestal-icon">🗡️</div>
               <div class="pedestal-base"></div>
               <span class="pedestal-label">Valor Blade</span>
             </div>
-            <div class="pedestal-item active" title="Tome of Wisdom: +60% Bonus Damage & Gem on Target Words!">
+            <div class="pedestal-item active" title="Tome of Wisdom: 2x Bonus Damage & Gem on Target Words!">
               <div class="pedestal-icon">📖</div>
               <div class="pedestal-base"></div>
               <span class="pedestal-label">Wisdom Tome</span>
@@ -168,16 +284,16 @@
           <!-- Teacher / Quest Target Word Scroll -->
           <div class="target-word-scroll">
             <div class="scroll-header">
-              <span id="dictionary-source-badge" class="source-badge">🎯 QUEST TARGET WORD</span>
-              <button id="btn-hint" class="btn-mini-hint" title="Highlight a letter of the target word on the board">💡 Hint</button>
+              <span id="dictionary-source-badge" class="source-badge">🎯 LEVEL 1 TARGET WORD</span>
+              <button id="btn-hint" class="btn-mini-hint" title="Highlight the next letter of the target word on the 4x4 grid">💡 Hint</button>
             </div>
-            <div id="target-word-pattern" class="target-word-pattern">_ _ _ _ _</div>
+            <div id="target-word-pattern" class="target-word-pattern">A _ _ _ _ (5 Letters)</div>
             <div id="target-word-hint" class="target-word-hint">Crisp round red fruit (苹果)</div>
-            <div id="target-word-pinyin" class="target-word-pinyin">píng guǒ</div>
+            <div id="target-word-pinyin" class="target-word-pinyin">[ píng guǒ ]</div>
             <div class="scroll-footer-note">✨ Spell Target Word for <strong>2x CRIT + GEM!</strong> (Or spell any English word!)</div>
           </div>
 
-          <!-- Bottom-Left Ornate Scramble Button -->
+          <!-- Bottom-Left Ornate Stone/Brass Scramble Button -->
           <div class="wing-bottom-bar">
             <button id="btn-scramble" class="btn-ornate btn-scramble" title="Reshuffle all 16 letters (Enemy gets 1 free attack)">
               <span class="btn-main-text">Scramble</span>
@@ -186,26 +302,30 @@
           </div>
         </div>
 
-        <!-- CENTER STONE PILLARS & 4x4 LETTER TILE GRID -->
+        <!-- CENTER CARVED STONE PILLARS & 4x4 LETTER TILE GRID -->
         <div class="center-grid-column">
-          <div class="grid-frame">
-            <div id="letter-grid" class="letter-grid" role="grid" aria-label="4 by 4 Letter Tile Grid">
-              <!-- 16 tiles dynamically rendered here -->
+          <div class="stone-pillar left-pillar"></div>
+          <div class="grid-column-inner">
+            <div class="grid-frame">
+              <div id="letter-grid" class="letter-grid" role="grid" aria-label="4 by 4 Letter Tile Grid">
+                <!-- 16 tiles dynamically rendered here with Gravity Drop -->
+              </div>
+            </div>
+
+            <!-- Bottom Center: Ornate Carved Stone ATTACK & CLEAR Controls -->
+            <div class="attack-bar">
+              <button id="btn-clear-word" class="btn-clear-word" title="Clear typed letters (Backspace / Esc)">
+                ⌫ Clear
+              </button>
+              <button id="btn-attack" class="btn-attack" disabled title="Submit word to attack! (Press Enter)">
+                <span class="attack-label">Attack</span>
+              </button>
+              <button id="btn-sound-toggle" class="btn-clear-word" title="Toggle Sound Effects">
+                🔊 SFX
+              </button>
             </div>
           </div>
-
-          <!-- Bottom Center: Ornate ATTACK & CLEAR Controls -->
-          <div class="attack-bar">
-            <button id="btn-clear-word" class="btn-clear-word" title="Clear typed letters (Backspace / Esc)">
-              ⌫ Clear
-            </button>
-            <button id="btn-attack" class="btn-attack" disabled title="Submit word to attack! (Press Enter)">
-              <span class="attack-label">Attack</span>
-            </button>
-            <button id="btn-sound-toggle" class="btn-clear-word" title="Toggle Sound Effects">
-              🔊 SFX
-            </button>
-          </div>
+          <div class="stone-pillar right-pillar"></div>
         </div>
 
         <!-- RIGHT VELVET CURTAIN: 3 Potions & Live Typing WPM Telemetry -->
@@ -238,7 +358,7 @@
             <div class="telemetry-grid">
               <div class="metric-box">
                 <span class="metric-label">Last / Avg WPM</span>
-                <span id="metric-wpm" class="metric-value">0 <small>WPM</small></span>
+                <span id="metric-wpm" class="metric-value">0 <small>/ 0 WPM</small></span>
               </div>
               <div class="metric-box">
                 <span class="metric-label">Accuracy</span>
@@ -254,7 +374,7 @@
               </div>
             </div>
             <div class="gem-legend">
-              <span title="Ruby: +50% Fire Damage">🔴Fire</span>
+              <span title="Ruby: +55% Fire Damage">🔴Fire</span>
               <span title="Emerald: Heal Hero">🟢Heal</span>
               <span title="Sapphire: Freeze Enemy">🔵Freeze</span>
               <span title="Garnet: Poison Enemy">🟠Poison</span>
@@ -278,7 +398,7 @@
           <div class="modal-header-badge">EDUCINEVA TYPING RPG • MODE B</div>
           <h1 class="modal-title">LexiQuest: Little Hero vs. Demon King</h1>
           <p class="modal-subtitle">
-            Type letters on your physical keyboard (or tap tiles) to forge powerful words, spawn magic Gem Tiles, and defeat the Demon King!
+            Type letters on your physical keyboard (or tap tiles) to forge powerful words, spawn magic Gem Tiles, and defeat the Demon King's army!
           </p>
 
           <!-- Age & Difficulty Selection (Shown in Extracurricular Mode) -->
@@ -368,72 +488,75 @@
         </div>
       </div>
 
-    </div>
-  </div>
-
-  <!-- ================= EDUCINEVA SANDBOX SIMULATOR & INSPECTOR DRAWER ================= -->
-  <div id="sandbox-drawer" class="sandbox-drawer collapsed">
-    <button id="btn-toggle-sandbox" class="sandbox-toggle-tab" title="Simulate Teacher Room & Inspect postMessage Events">
-      🧪 Educineva Sandbox Simulator (Teacher / Platform Test)
-    </button>
-    <div class="sandbox-body">
-      <div class="sandbox-col">
-        <h4>1. Simulate Platform <code>EDUCINEVA_INIT</code></h4>
-        <div class="sandbox-form">
-          <label>
-            Scene:
-            <select id="sim-scene">
-              <option value="in-class">in-class (Teacher Classroom Battle)</option>
-              <option value="extracurricular">extracurricular (Student Self-Practice)</option>
-            </select>
-          </label>
-          <label>
-            Dictionary Source:
-            <select id="sim-dict-mode">
-              <option value="teacher">Teacher Custom Word List (useBuiltInDictionary: false)</option>
-              <option value="builtin">Built-in Default Dictionary (useBuiltInDictionary: true)</option>
-            </select>
-          </label>
-          <label>
-            Teacher Selected Level (if Built-in / Age Scaling):
-            <select id="sim-level">
-              <option value="Level 1">Level 1 (Junior 7-10y • 4-Letter Gems)</option>
-              <option value="Level 2">Level 2 (Intermediate 11-14y • 5-Letter Gems)</option>
-              <option value="Level 3">Level 3 (Senior 15-17y • 6-Letter Gems)</option>
-            </select>
-          </label>
-          <label>
-            Team & Time Limit (sec):
-            <div class="inline-inputs">
-              <select id="sim-team">
-                <option value="blue">Blue Team</option>
-                <option value="red">Red Team</option>
-              </select>
-              <input type="number" id="sim-time" value="180" min="30" max="900" />
-            </div>
-          </label>
-          <label>
-            Teacher Custom Words JSON:
-            <textarea id="sim-words" rows="4">[
+      <!-- ================= EDUCINEVA SANDBOX SIMULATOR MODAL (NO LONGER BLOCKS BOTTOM UI!) ================= -->
+      <div id="sandbox-drawer" class="sandbox-modal-overlay hidden">
+        <div class="sandbox-modal-card">
+          <div class="sandbox-modal-header">
+            <span>🧪 Educineva Sandbox Simulator (Teacher / Platform <code>postMessage</code> Test)</span>
+            <button id="btn-close-sandbox" class="btn-close-sandbox">✕ Close</button>
+          </div>
+          <div class="sandbox-body">
+            <div class="sandbox-col">
+              <h4>1. Simulate Platform <code>EDUCINEVA_INIT</code></h4>
+              <div class="sandbox-form">
+                <label>
+                  Scene:
+                  <select id="sim-scene">
+                    <option value="in-class">in-class (Teacher Classroom Battle)</option>
+                    <option value="extracurricular">extracurricular (Student Self-Practice)</option>
+                  </select>
+                </label>
+                <label>
+                  Dictionary Source:
+                  <select id="sim-dict-mode">
+                    <option value="teacher">Teacher Custom Word List (useBuiltInDictionary: false)</option>
+                    <option value="builtin">Built-in Default Dictionary (useBuiltInDictionary: true)</option>
+                  </select>
+                </label>
+                <label>
+                  Teacher Selected Level (if Built-in / Age Scaling):
+                  <select id="sim-level">
+                    <option value="Level 1">Level 1 (Junior 7-10y • 4-Letter Gems)</option>
+                    <option value="Level 2">Level 2 (Intermediate 11-14y • 5-Letter Gems)</option>
+                    <option value="Level 3">Level 3 (Senior 15-17y • 6-Letter Gems)</option>
+                  </select>
+                </label>
+                <label>
+                  Team & Time Limit (sec):
+                  <div class="inline-inputs">
+                    <select id="sim-team">
+                      <option value="blue">Blue Team</option>
+                      <option value="red">Red Team</option>
+                    </select>
+                    <input type="number" id="sim-time" value="180" min="30" max="900" />
+                  </div>
+                </label>
+                <label>
+                  Teacher Custom Words JSON:
+                  <textarea id="sim-words" rows="4">[
   { "id": "w1", "text": "apple", "hint": "苹果 (Red fruit)", "pinyin": "píng guǒ" },
   { "id": "w2", "text": "banana", "hint": "香蕉 (Yellow fruit)", "pinyin": "xiāng jiāo" },
   { "id": "w3", "text": "dragon", "hint": "巨龙 (Fire beast)", "pinyin": "jù lóng" },
   { "id": "w4", "text": "hero", "hint": "英雄 (Brave warrior)", "pinyin": "yīng xióng" }
 ]</textarea>
-          </label>
-          <button id="btn-send-sim-init" class="btn-sim-inject">
-            🚀 Inject EDUCINEVA_INIT Message
-          </button>
+                </label>
+                <button id="btn-send-sim-init" class="btn-sim-inject">
+                  🚀 Inject EDUCINEVA_INIT & Apply
+                </button>
+              </div>
+            </div>
+
+            <div class="sandbox-col">
+              <div class="log-header">
+                <h4>2. Live <code>postMessage</code> Telemetry Log</h4>
+                <button id="btn-clear-log" class="btn-mini-clear">Clear</button>
+              </div>
+              <div id="sdk-event-log" class="sdk-event-log"></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="sandbox-col">
-        <div class="log-header">
-          <h4>2. Live <code>postMessage</code> Telemetry Log</h4>
-          <button id="btn-clear-log" class="btn-mini-clear">Clear</button>
-        </div>
-        <div id="sdk-event-log" class="sdk-event-log"></div>
-      </div>
     </div>
   </div>
 

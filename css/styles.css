@@ -1,6 +1,7 @@
 /* ==========================================================================
-   LexiQuest: Little Hero vs. Demon King (Bookworm Adventures Deluxe Homage)
-   Responsive 16:9 Theater Stage + Velvet Curtain + 4x4 Ivory & Gem Tile Grid
+   LexiQuest: Little Hero vs. Demon King (Bookworm Adventures Deluxe Homage v2)
+   - Unobstructed Illustrated Stage + Theater Apron Word Bar
+   - Fluted Greek Stone Pillars + 4x4 Tile Gravity Drop Physics
    ========================================================================== */
 
 :root {
@@ -11,14 +12,12 @@
   --parchment-light: #fef3c7;
   --parchment-mid: #fde68a;
   --parchment-dark: #d97706;
-  --velvet-bright: #991b1b;
-  --velvet-mid: #630d16;
-  --velvet-dark: #2c0409;
-  --tile-ivory-top: #fffbeb;
+  --velvet-bright: #8c141b;
+  --velvet-mid: #570910;
+  --velvet-dark: #260306;
+  --tile-ivory-top: #fffdf5;
   --tile-ivory-mid: #fef3c7;
-  --tile-ivory-bottom: #d6c38b;
-  --wood-dark: #1c1008;
-  --wood-mid: #3b2313;
+  --tile-ivory-bottom: #cbb37b;
 }
 
 * {
@@ -68,21 +67,21 @@ html, body {
 
 /* ================= 1. TOP BOOKWORM THEATER HEADER ================= */
 .top-bar {
-  height: 68px;
-  background: linear-gradient(180deg, #2e1c10 0%, #140b05 100%);
+  height: 64px;
+  background: linear-gradient(180deg, #2b180a 0%, #120903 100%);
   border-bottom: 4px solid var(--gold-border);
   display: grid;
-  grid-template-columns: 330px 1fr 330px;
+  grid-template-columns: 335px 1fr 355px;
   align-items: center;
-  padding: 4px 14px;
+  padding: 3px 14px;
   z-index: 20;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.65);
 }
 
 .top-side {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .name-row {
@@ -92,7 +91,7 @@ html, body {
 }
 
 .hero-logo-text {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 900;
   letter-spacing: 1.5px;
   color: var(--gold-light);
@@ -106,7 +105,6 @@ html, body {
   padding: 2px 8px;
   border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 .team-badge.team-blue {
   background: linear-gradient(135deg, #3b82f6, #1d4ed8);
@@ -132,13 +130,12 @@ html, body {
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 24px;
+  min-height: 22px;
 }
 
 .heart-icon {
-  font-size: 20px;
+  font-size: 19px;
   filter: drop-shadow(0 2px 3px rgba(0,0,0,0.7));
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .heart-icon.empty {
   filter: grayscale(1) opacity(0.35);
@@ -159,20 +156,19 @@ html, body {
   background: linear-gradient(180deg, #fef3c7 0%, #e5c687 100%);
   border: 2.5px solid #78350f;
   border-radius: 8px;
-  padding: 4px 14px;
+  padding: 3px 14px;
   color: #291507;
   box-shadow: 0 3px 10px rgba(0,0,0,0.5), inset 0 0 8px rgba(120, 53, 15, 0.3);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
 }
 
 .chapter-title {
   font-size: 15px;
   font-weight: 900;
   color: #451a03;
-  letter-spacing: 0.4px;
 }
 
 .progress-track-row {
@@ -180,7 +176,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .stage-nodes {
@@ -201,13 +197,14 @@ html, body {
   font-size: 11px;
   font-weight: 900;
   color: #451a03;
+  cursor: pointer;
 }
 .stage-node.active {
   background: #22c55e;
   color: #fff;
   border-color: #14532d;
   box-shadow: 0 0 8px #22c55e;
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 .stage-node.cleared {
   background: #eab308;
@@ -239,20 +236,37 @@ html, body {
   border: 1.5px solid #b45309;
 }
 
-/* Enemy Top Right */
+/* Enemy Top Right + Compact Sandbox Trigger */
 .enemy-top-panel {
   align-items: flex-end;
 }
 
 .enemy-name-row {
   justify-content: flex-end;
+  width: 100%;
 }
 
 .enemy-name-text {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   color: #fecaca;
   text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+}
+
+.btn-top-sandbox {
+  background: linear-gradient(135deg, #0284c7, #1d4ed8);
+  color: #fff;
+  border: 1.5px solid #7dd3fc;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.btn-top-sandbox:hover {
+  filter: brightness(1.15);
 }
 
 .status-badges {
@@ -269,15 +283,14 @@ html, body {
 }
 .status-freeze { background: #0284c7; color: #e0f2fe; }
 .status-poison { background: #16a34a; color: #dcfce7; }
-.status-weak { background: #ca8a04; color: #fef9c3; }
 
 .enemy-hp-row {
-  width: 240px;
+  width: 245px;
 }
 
 .enemy-hp-bar-outer {
   width: 100%;
-  height: 20px;
+  height: 19px;
   background: #1f1212;
   border: 2px solid #b45309;
   border-radius: 10px;
@@ -305,76 +318,30 @@ html, body {
   text-shadow: 0 1px 3px #000;
 }
 
-/* ================= 2. UPPER BATTLE ARENA (STAGE) ================= */
+/* ================= 2. UPPER BATTLE ARENA (100% CLEAN STAGE) ================= */
 .battle-arena {
-  height: 266px;
+  height: 238px;
   position: relative;
   overflow: hidden;
-  border-bottom: 6px solid #854d0e;
-  box-shadow: inset 0 -10px 24px rgba(0,0,0,0.45);
+  box-shadow: inset 0 -8px 18px rgba(0,0,0,0.35);
 }
 
-.bg-sky {
+.stage-backdrop-svg-wrapper {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #0284c7 0%, #38bdf8 52%, #bae6fd 75%);
-  transition: background 0.6s ease;
-}
-.battle-arena.boss-stage .bg-sky {
-  background: linear-gradient(180deg, #1e1b4b 0%, #4c1d95 50%, #7f1d1d 80%);
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-/* Distant Hills & Ocean */
-.bg-mountains {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 64px;
-  height: 110px;
-  background:
-    radial-gradient(ellipse at 15% 100%, #78716c 0%, #57534e 55%, transparent 56%),
-    radial-gradient(ellipse at 85% 100%, #15803d 0%, #166534 50%, transparent 51%),
-    linear-gradient(180deg, transparent 40%, #0369a1 40%, #075985 100%);
-}
-.battle-arena.boss-stage .bg-mountains {
-  background:
-    radial-gradient(ellipse at 15% 100%, #31102f 0%, #1f091d 55%, transparent 56%),
-    radial-gradient(ellipse at 85% 100%, #450a0a 0%, #280505 50%, transparent 51%),
-    linear-gradient(180deg, transparent 40%, #450a0a 40%, #1c0404 100%);
+.stage-backdrop-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-/* Center Statue & Cypress Trees */
-.bg-pillars {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  padding-bottom: 42px;
-  pointer-events: none;
-}
-
-.stage-monument {
-  width: 210px;
-  height: 175px;
-  opacity: 0.92;
-}
-
-/* Terracotta Stage Floor */
-.bg-ground {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 68px;
-  background:
-    radial-gradient(ellipse at 50% 20%, rgba(22, 163, 74, 0.45) 0%, transparent 60%),
-    linear-gradient(180deg, #b45309 0%, #92400e 45%, #5c2808 100%);
-  border-top: 3px solid #d97706;
-}
-.battle-arena.boss-stage .bg-ground {
-  background: linear-gradient(180deg, #450a0a 0%, #270909 50%, #120303 100%);
-  border-top-color: #dc2626;
+.battle-arena.boss-stage .svg-sky-rect {
+  fill: #2e1065;
 }
 
 /* Combatants Layer */
@@ -384,9 +351,9 @@ html, body {
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: 310px 1fr 310px;
+  grid-template-columns: 320px 1fr 320px;
   align-items: end;
-  padding: 8px 24px 10px;
+  padding: 6px 26px 4px;
 }
 
 .fighter-slot {
@@ -395,20 +362,19 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  height: 245px;
+  height: 226px;
 }
 
 .sprite-wrapper {
-  width: 260px;
-  height: 235px;
+  width: 265px;
+  height: 222px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: transform 0.2s ease;
 }
 
-.character-svg, .custom-sprite-img, .character-canvas {
+.character-canvas {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -427,72 +393,6 @@ html, body {
   background-position: 0 0;
   image-rendering: pixelated;
   filter: drop-shadow(0 0 12px #f97316);
-}
-
-/* Video-Smooth Procedural Skeletal Animations */
-@keyframes heroBreath {
-  0%, 100% { transform: translateY(0px) scaleY(1); }
-  50% { transform: translateY(-5px) scaleY(1.02); }
-}
-
-@keyframes capeFlutter {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(3.5deg) scaleX(1.04); }
-}
-
-@keyframes weaponIdle {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-5deg); }
-}
-
-.idle-anim .puppet-body {
-  animation: heroBreath 2.4s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-.idle-anim .puppet-cape {
-  animation: capeFlutter 1.8s ease-in-out infinite;
-  transform-origin: top right;
-}
-
-.idle-anim .puppet-weapon-arm {
-  animation: weaponIdle 2.4s ease-in-out infinite;
-}
-
-/* Hero Attack Lunge & Sword Swing */
-@keyframes heroAttackLunge {
-  0% { transform: translateX(0) scale(1); }
-  35% { transform: translateX(95px) translateY(-12px) scale(1.12); }
-  70% { transform: translateX(75px) scale(1.05); }
-  100% { transform: translateX(0) scale(1); }
-}
-
-.hero-attack-anim {
-  animation: heroAttackLunge 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Enemy Attack Lunge */
-@keyframes enemyAttackLunge {
-  0% { transform: translateX(0) scale(1); }
-  35% { transform: translateX(-95px) translateY(-10px) scale(1.12); }
-  100% { transform: translateX(0) scale(1); }
-}
-
-.enemy-attack-anim {
-  animation: enemyAttackLunge 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Hurt Recoil & Flash */
-@keyframes hurtShake {
-  0%, 100% { transform: translateX(0); filter: none; }
-  20% { transform: translateX(-14px) rotate(-5deg); filter: brightness(2.2) drop-shadow(0 0 12px #ef4444); }
-  40% { transform: translateX(12px) rotate(4deg); filter: brightness(1.8); }
-  60% { transform: translateX(-8px); }
-  80% { transform: translateX(6px); }
-}
-
-.hurt-anim {
-  animation: hurtShake 0.48s ease;
 }
 
 /* Screen Shake on Heavy Hit */
@@ -523,11 +423,15 @@ html, body {
   z-index: 15;
 }
 
+/* Fixed Enemy Intent Bubble — Never Clipped at Top! */
 .enemy-intent-bubble {
-  background: rgba(15, 23, 42, 0.88);
+  position: absolute;
+  top: 6px;
+  right: 24px;
+  background: rgba(15, 23, 42, 0.9);
   border: 1.5px solid #f87171;
   color: #fecaca;
-  padding: 3px 11px;
+  padding: 3px 12px;
   border-radius: 999px;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 12px;
@@ -535,84 +439,107 @@ html, body {
   display: flex;
   align-items: center;
   gap: 5px;
-  margin-bottom: -8px;
-  z-index: 15;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+  z-index: 25;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.65);
 }
 
 .enemy-trait-banner {
-  background: rgba(0, 0, 0, 0.65);
+  position: absolute;
+  bottom: 2px;
+  background: rgba(15, 10, 5, 0.78);
   color: #fde68a;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 11px;
   padding: 2px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(234, 179, 8, 0.4);
-  margin-top: -6px;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  z-index: 20;
 }
 
-/* Center Word Staging Zone */
+/* Center Open Stage Zone (Projectiles & Announcements only — Never blocks Statue!) */
 .center-staging-zone {
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   position: relative;
-  padding: 8px 0 14px;
+  padding-top: 10px;
+  pointer-events: none;
 }
 
-.word-staging-board {
-  background: rgba(20, 11, 5, 0.86);
-  border: 2.5px solid var(--gold-border);
-  border-radius: 12px;
-  padding: 8px 14px;
-  min-width: 440px;
-  max-width: 580px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.65), inset 0 0 12px rgba(234, 179, 8, 0.15);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  z-index: 15;
-}
-
-.spelled-tiles-row {
-  min-height: 48px;
+/* ================= 2.5 THEATER APRON WORD SPELLING BAR ================= */
+.stage-apron-bar {
+  height: 48px;
+  background: linear-gradient(180deg, #4a2c11 0%, #291507 50%, #170b03 100%);
+  border-top: 3px solid #eab308;
+  border-bottom: 3px solid #a16207;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  padding: 0 20px;
+  z-index: 22;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+}
+
+.word-staging-board {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.apron-left-label {
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fde68a;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.spelled-tiles-row {
+  flex: 1;
+  min-height: 38px;
+  background: rgba(10, 5, 2, 0.65);
+  border: 1.5px solid rgba(234, 179, 8, 0.45);
+  border-radius: 8px;
+  padding: 2px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .staging-placeholder {
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 13px;
-  color: rgba(254, 243, 199, 0.6);
+  color: rgba(254, 243, 199, 0.65);
   font-style: italic;
 }
 
 .staged-tile {
-  width: 42px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   background: linear-gradient(180deg, var(--tile-ivory-top) 0%, var(--tile-ivory-mid) 75%, var(--tile-ivory-bottom) 100%);
   border: 2px solid #78350f;
-  border-radius: 7px;
+  border-radius: 6px;
   color: #1c1917;
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   cursor: pointer;
-  box-shadow: 0 3px 0 #573b1a, 0 4px 8px rgba(0,0,0,0.5);
-  animation: popIn 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 0 #573b1a, 0 3px 6px rgba(0,0,0,0.5);
+  animation: popIn 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes popIn {
-  from { transform: scale(0.5) translateY(20px); opacity: 0; }
+  from { transform: scale(0.5) translateY(12px); opacity: 0; }
   to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
@@ -623,11 +550,14 @@ html, body {
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 12px;
   font-weight: 800;
+  min-width: 250px;
+  justify-content: flex-end;
 }
 
 .validity-badge {
-  padding: 2px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 .validity-badge.neutral {
   background: rgba(255,255,255,0.1);
@@ -645,7 +575,7 @@ html, body {
   animation: pulseBadge 1s infinite;
 }
 .validity-badge.invalid {
-  background: rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.28);
   color: #fca5a5;
   border: 1px solid rgba(220, 38, 38, 0.5);
 }
@@ -657,6 +587,7 @@ html, body {
 
 .damage-preview {
   color: #fde047;
+  white-space: nowrap;
 }
 
 /* Projectiles & Floating Combat Text */
@@ -669,7 +600,7 @@ html, body {
 
 .magic-projectile {
   position: absolute;
-  left: 60px;
+  left: 30px;
   bottom: 70px;
   font-size: 40px;
   filter: drop-shadow(0 0 14px #fde047);
@@ -686,9 +617,9 @@ html, body {
   background: linear-gradient(135deg, rgba(120, 53, 15, 0.95), rgba(28, 16, 8, 0.95));
   border: 2.5px solid #fde047;
   color: #fef08a;
-  padding: 6px 18px;
+  padding: 5px 18px;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 900;
   box-shadow: 0 6px 20px rgba(0,0,0,0.8);
   z-index: 30;
@@ -705,7 +636,7 @@ html, body {
 .float-dmg {
   position: absolute;
   left: 50%;
-  top: 30%;
+  top: 25%;
   transform: translateX(-50%);
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 28px;
@@ -732,11 +663,11 @@ html, body {
   100% { transform: translate(-50%, -58px) scale(0.9); opacity: 0; }
 }
 
-/* ================= 3. LOWER THEATER CURTAIN & 4x4 GRID ================= */
+/* ================= 3. LOWER THEATER CURTAIN & CARVED STONE PILLARS ================= */
 .lower-theater {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 376px 1fr;
+  grid-template-columns: 1fr 416px 1fr;
   background:
     repeating-linear-gradient(
       90deg,
@@ -753,30 +684,22 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 10px 18px 12px;
+  padding: 8px 18px 10px;
   position: relative;
+  box-shadow: inset 0 14px 24px rgba(0,0,0,0.65);
 }
 
-.left-curtain {
-  border-right: 6px solid #78350f;
-  box-shadow: inset -12px 0 24px rgba(0,0,0,0.7);
-}
-
-.right-curtain {
-  border-left: 6px solid #78350f;
-  box-shadow: inset 12px 0 24px rgba(0,0,0,0.7);
-}
-
-/* 3 Pedestals Shelf (Treasures on Left, Potions on Right) */
+/* 3 Pedestals Shelf with Carved Wooden Beam Ledge */
 .pedestal-shelf {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  background: linear-gradient(180deg, rgba(20, 10, 5, 0.55) 0%, rgba(46, 26, 12, 0.85) 100%);
-  border: 2px solid var(--gold-border);
-  border-radius: 10px;
-  padding: 8px 10px 6px;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+  gap: 8px;
+  background: linear-gradient(180deg, rgba(20, 8, 4, 0.45) 0%, rgba(45, 22, 10, 0.85) 82%, #78350f 90%, #451a03 100%);
+  border: 2.5px solid #b45309;
+  border-bottom: 5px solid #92400e;
+  border-radius: 8px;
+  padding: 6px 10px 5px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.75);
 }
 
 .pedestal-item {
@@ -796,7 +719,7 @@ html, body {
   transition: transform 0.15s ease, background 0.15s ease;
 }
 .potion-btn:hover:not(:disabled) {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background: rgba(254, 240, 138, 0.12);
 }
 .potion-btn:disabled {
@@ -813,8 +736,8 @@ html, body {
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 11px;
   font-weight: 900;
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -823,17 +746,18 @@ html, body {
 }
 
 .pedestal-icon {
-  font-size: 26px;
+  font-size: 24px;
   filter: drop-shadow(0 3px 4px rgba(0,0,0,0.8));
 }
 
 .pedestal-base {
-  width: 54px;
-  height: 8px;
-  background: linear-gradient(90deg, #78350f, #eab308, #78350f);
-  border-radius: 4px;
+  width: 56px;
+  height: 9px;
+  background: linear-gradient(90deg, #57534e, #d6d3d1, #57534e);
+  border-radius: 3px;
   margin-top: 2px;
-  border: 1px solid #422006;
+  border: 1.5px solid #292524;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.8);
 }
 
 .pedestal-label {
@@ -841,20 +765,20 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   color: #fde68a;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 /* Teacher / Quest Target Word Scroll */
 .target-word-scroll {
-  background: linear-gradient(180deg, #fef3c7 0%, #edd198 100%);
+  background: linear-gradient(180deg, #fef3c7 0%, #e7c888 100%);
   border: 3px solid #78350f;
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 8px 14px;
   color: #291507;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.65), inset 0 0 10px rgba(120, 53, 15, 0.25);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.7), inset 0 0 10px rgba(120, 53, 15, 0.25);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .scroll-header {
@@ -879,7 +803,7 @@ html, body {
 }
 
 .btn-mini-hint {
-  background: linear-gradient(180deg, #eab308, #ca8a04);
+  background: linear-gradient(180deg, #fde047, #ca8a04);
   border: 1.5px solid #422006;
   color: #1c1917;
   font-family: 'Trebuchet MS', sans-serif;
@@ -889,25 +813,22 @@ html, body {
   border-radius: 6px;
   cursor: pointer;
 }
-.btn-mini-hint:hover {
-  filter: brightness(1.1);
-}
 
 .target-word-pattern {
   font-family: 'Courier New', monospace;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   color: #7c2d12;
   text-align: center;
-  background: rgba(120, 53, 15, 0.1);
+  background: rgba(120, 53, 15, 0.12);
   border-radius: 6px;
-  padding: 3px 0;
+  padding: 2px 0;
 }
 
 .target-word-hint {
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   color: #1c1917;
   text-align: center;
@@ -915,7 +836,7 @@ html, body {
 
 .target-word-pinyin {
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   color: #78350f;
   text-align: center;
   font-style: italic;
@@ -923,28 +844,28 @@ html, body {
 
 .scroll-footer-note {
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #451a03;
   text-align: center;
   border-top: 1px dashed rgba(120, 53, 15, 0.35);
-  padding-top: 4px;
+  padding-top: 3px;
 }
 
 /* Telemetry Card (Right Wing) */
 .telemetry-card {
-  background: rgba(18, 10, 7, 0.86);
+  background: rgba(18, 10, 7, 0.88);
   border: 2.5px solid var(--gold-border);
   border-radius: 10px;
-  padding: 10px 14px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.65);
+  padding: 8px 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.7);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .telemetry-title {
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 900;
   color: var(--gold-light);
   letter-spacing: 0.6px;
@@ -954,14 +875,14 @@ html, body {
 .telemetry-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7px;
+  gap: 6px;
 }
 
 .metric-box {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(234, 179, 8, 0.28);
   border-radius: 7px;
-  padding: 5px 8px;
+  padding: 4px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -969,14 +890,14 @@ html, body {
 
 .metric-label {
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 10px;
+  font-size: 9.5px;
   color: #cbd5e1;
   text-transform: uppercase;
 }
 
 .metric-value {
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 900;
   color: #fff;
 }
@@ -988,92 +909,113 @@ html, body {
   display: flex;
   justify-content: space-around;
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #fde68a;
   background: rgba(255,255,255,0.04);
-  padding: 4px 6px;
+  padding: 3px 6px;
   border-radius: 6px;
 }
 
-/* Wing Bottom Buttons (Scramble & Menu) */
+/* Wing Bottom Buttons (Scramble & Menu — Authentic Bookworm Bronze/Gold Plaque Style) */
 .wing-bottom-bar {
   display: flex;
   justify-content: center;
 }
 
 .btn-ornate {
-  width: 220px;
-  height: 46px;
-  background: linear-gradient(180deg, #d97706 0%, #92400e 50%, #451a03 100%);
-  border: 2.5px solid #fde047;
-  border-radius: 10px;
-  color: #fef3c7;
+  width: 215px;
+  height: 42px;
+  background: linear-gradient(180deg, #e5c158 0%, #b47b1c 48%, #6b4208 100%);
+  border: 2.5px solid #fef08a;
+  border-radius: 8px;
+  color: #291507;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.75), inset 0 1px 1px #fff;
   transition: transform 0.12s ease, filter 0.12s ease;
 }
 .btn-ornate:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.1);
   transform: translateY(-2px);
-}
-.btn-ornate:active {
-  transform: translateY(1px);
 }
 
 .btn-main-text {
   font-size: 17px;
   font-weight: 900;
-  letter-spacing: 0.8px;
-  text-shadow: 0 2px 2px #000;
+  letter-spacing: 0.6px;
+  color: #271203;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
 }
 .btn-sub-text {
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 10px;
-  color: #fde68a;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #451a03;
 }
 
-/* ================= CENTER 4x4 TILE GRID COLUMN ================= */
+/* ================= CENTER 4x4 TILE GRID COLUMN WITH FLUTED GREEK PILLARS ================= */
 .center-grid-column {
+  display: grid;
+  grid-template-columns: 22px 1fr 22px;
   background: linear-gradient(180deg, #2b180c 0%, #140a04 100%);
-  padding: 8px 16px 10px;
+  box-shadow: 0 0 32px rgba(0,0,0,0.95);
+  z-index: 15;
+}
+
+.stone-pillar {
+  width: 22px;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #574c35 0px,
+      #a89974 4px,
+      #d6c7a1 7px,
+      #786b4d 11px
+    );
+  border-left: 2px solid #292214;
+  border-right: 2px solid #292214;
+  box-shadow: inset 0 12px 16px rgba(0,0,0,0.6), inset 0 -12px 16px rgba(0,0,0,0.6);
+}
+
+.grid-column-inner {
+  padding: 6px 12px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 0 30px rgba(0,0,0,0.9);
-  z-index: 15;
 }
 
 .grid-frame {
   background: #0f0703;
-  border: 4px solid #a16207;
-  border-radius: 10px;
-  padding: 8px;
-  box-shadow: inset 0 0 16px #000, 0 4px 12px rgba(0,0,0,0.7);
+  border: 4px solid #b47b1c;
+  border-radius: 8px;
+  padding: 7px;
+  box-shadow: inset 0 0 16px #000, 0 4px 12px rgba(0,0,0,0.8);
 }
 
 .letter-grid {
   display: grid;
   grid-template-columns: repeat(4, 74px);
-  grid-template-rows: repeat(4, 68px);
-  gap: 6px;
+  grid-template-rows: repeat(4, 62px);
+  gap: 5px;
+  overflow: hidden;
 }
 
 /* Individual Bookworm Ivory & Gem Tile */
 .letter-tile {
   position: relative;
   width: 74px;
-  height: 68px;
+  height: 62px;
   background: linear-gradient(180deg, var(--tile-ivory-top) 0%, var(--tile-ivory-mid) 72%, var(--tile-ivory-bottom) 100%);
   border: 2.5px solid #78350f;
-  border-radius: 8px;
+  border-radius: 7px;
   box-shadow:
-    inset 0 2px 1px rgba(255,255,255,0.9),
-    inset 0 -3px 4px rgba(120, 53, 15, 0.35),
+    inset 0 2px 1px rgba(255,255,255,0.95),
+    inset 0 -3px 4px rgba(120, 53, 15, 0.38),
     0 3px 5px rgba(0,0,0,0.65);
   display: flex;
   align-items: center;
@@ -1082,14 +1024,34 @@ html, body {
   transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.12s ease;
 }
 
+/* Gravity Drop Cascade Animation (When tiles fall down to fill consumed slots!) */
+@keyframes tileGravityDrop {
+  0% {
+    transform: translateY(calc(var(--drop-rows, 1) * -68px)) scaleY(1.06);
+  }
+  72% {
+    transform: translateY(4px) scaleY(0.95) scaleX(1.03);
+  }
+  88% {
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.letter-tile.gravity-drop {
+  animation: tileGravityDrop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .letter-tile:hover:not(.used):not(.locked) {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.06);
 }
 
 .letter-tile.used {
-  opacity: 0.22;
-  transform: scale(0.9);
+  opacity: 0.2;
+  transform: scale(0.88);
   cursor: default;
   filter: grayscale(0.7);
 }
@@ -1101,14 +1063,14 @@ html, body {
 
 .tile-letter {
   font-family: 'Georgia', serif;
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 900;
   color: #111827;
-  text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.85);
   text-transform: uppercase;
 }
 
-/* Rarity Dots (Bottom Center/Left) */
+/* Rarity Dots (Bottom Left) */
 .tile-dots {
   position: absolute;
   bottom: 4px;
@@ -1187,12 +1149,6 @@ html, body {
   opacity: 0.55;
 }
 
-.letter-tile.plague {
-  background: linear-gradient(180deg, #f3e8ff 0%, #d8b4fe 70%, #7e22ce 100%);
-  border-color: #581c87;
-  box-shadow: inset 0 0 10px #581c87;
-}
-
 .tile-badge-icon {
   position: absolute;
   top: 2px;
@@ -1200,38 +1156,38 @@ html, body {
   font-size: 12px;
 }
 
-/* Bottom Attack Bar */
+/* Bottom Attack Bar (Carved Marble Tablet Homage) */
 .attack-bar {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 6px;
+  gap: 7px;
+  margin-top: 5px;
 }
 
 .btn-attack {
   flex: 1;
-  height: 46px;
-  background: linear-gradient(180deg, #a8a29e 0%, #57534e 100%);
-  border: 3px solid #78716c;
-  border-radius: 10px;
-  color: #e7e5e4;
+  height: 44px;
+  background: linear-gradient(180deg, #d6d3c4 0%, #9ca38f 55%, #6b705c 100%);
+  border: 3px solid #a16207;
+  border-radius: 8px;
+  color: #4b5563;
   font-size: 22px;
   font-weight: 900;
   letter-spacing: 1px;
   cursor: not-allowed;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,255,255,0.7);
   transition: all 0.15s ease;
 }
 
 .btn-attack:not(:disabled) {
-  background: linear-gradient(180deg, #4ade80 0%, #16a34a 55%, #14532d 100%);
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 45%, #15803d 100%);
   border-color: #fef08a;
-  color: #ffffff;
+  color: #052e16;
   cursor: pointer;
-  text-shadow: 0 2px 3px rgba(0,0,0,0.8);
-  box-shadow: 0 0 16px rgba(74, 222, 128, 0.65);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.7), inset 0 2px 2px #fff;
 }
 .btn-attack:not(:disabled):hover {
   transform: translateY(-2px);
@@ -1239,19 +1195,19 @@ html, body {
 }
 
 .btn-clear-word {
-  height: 42px;
+  height: 40px;
   padding: 0 10px;
-  background: linear-gradient(180deg, #44403c, #1c1917);
-  border: 1.5px solid #a8a29e;
-  border-radius: 8px;
-  color: #e7e5e4;
+  background: linear-gradient(180deg, #574c35, #292214);
+  border: 1.5px solid #a89974;
+  border-radius: 7px;
+  color: #fef3c7;
   font-family: 'Trebuchet MS', sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
 }
 .btn-clear-word:hover {
-  background: #57534e;
+  filter: brightness(1.15);
 }
 
 /* ================= 4. MODALS (START / DIFFICULTY & GAME OVER) ================= */
@@ -1437,47 +1393,55 @@ html, body {
   color: #fde047;
 }
 
-/* ================= 5. EDUCINEVA SANDBOX SIMULATOR DRAWER ================= */
-.sandbox-drawer {
-  position: fixed;
-  bottom: 0;
-  right: 16px;
-  width: 680px;
-  max-width: 96vw;
-  background: #0f172a;
-  border: 2px solid #38bdf8;
-  border-bottom: none;
-  border-radius: 10px 10px 0 0;
-  z-index: 300;
+/* ================= 5. EDUCINEVA SANDBOX SIMULATOR MODAL (ZERO BOTTOM OVERLAP!) ================= */
+.sandbox-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
   font-family: 'Trebuchet MS', sans-serif;
-  box-shadow: 0 -8px 30px rgba(0,0,0,0.8);
-  transition: transform 0.25s ease;
 }
 
-.sandbox-drawer.collapsed .sandbox-body {
-  display: none;
+.sandbox-modal-card {
+  width: 760px;
+  background: #0f172a;
+  border: 2.5px solid #38bdf8;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.9);
 }
 
-.sandbox-toggle-tab {
-  width: 100%;
+.sandbox-modal-header {
   background: linear-gradient(90deg, #0284c7, #1d4ed8);
   color: #fff;
-  border: none;
-  padding: 7px 14px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-close-sandbox {
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  padding: 3px 10px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  text-align: left;
-  border-radius: 8px 8px 0 0;
 }
 
 .sandbox-body {
-  padding: 12px;
+  padding: 14px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  max-height: 360px;
-  overflow-y: auto;
+  gap: 14px;
 }
 
 .sandbox-col h4 {
@@ -1506,7 +1470,7 @@ html, body {
   background: #1e293b;
   border: 1px solid #475569;
   color: #f8fafc;
-  padding: 4px 6px;
+  padding: 5px 7px;
   border-radius: 5px;
   font-family: monospace;
   font-size: 11px;
@@ -1524,7 +1488,7 @@ html, body {
   background: #16a34a;
   color: #fff;
   border: none;
-  padding: 7px;
+  padding: 8px;
   border-radius: 6px;
   font-weight: 800;
   cursor: pointer;

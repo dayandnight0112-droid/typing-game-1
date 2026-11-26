@@ -1,13 +1,13 @@
 /**
- * LexiQuest Real-Time Canvas Skeletal & Sprite Sheet Animator
+ * LexiQuest Real-Time Canvas Skeletal & Sprite Sheet Animator (v2 Calibrated)
  *
- * 1. HERO: Uses "./charater/Friendly golden knight sprite sheet.png" (1536x1024)
- *    - Multi-part 60 FPS skeletal animation (Helmet Head, 3 Swappable Faces with auto-blink,
- *      Torso, Left/Right Pauldrons, Left/Right Gauntlets, Left/Right Boots, Golden Broadsword,
- *      and Golden Slash Crescent FX!)
- * 2. MONSTERS: Uses the pixel-art sprite sheets in "./Monsters/*.png"
- *    - Crisp nearest-neighbor scaling, frame-by-frame idle/walk, attack/cast animations,
- *      and "./Monsters/Fireball..png" projectile effects!
+ * 1. HERO: Combines "./charater/Friendly Golden Chibi Knight.png" (1342x1172) and
+ *    "./charater/Friendly golden knight sprite sheet.png" (1536x1024) at the exact 1.7565 ratio:
+ *    - Seamless connected upper/lower body & limbs (zero floating hands!)
+ *    - Full-size expressive eyes & mouth filling the helmet visor
+ *    - Independent 60 FPS head bob, breathing torso, natural blinking, battle-cry face on attack/hurt,
+ *      happy face on victory, connected sword swing, and flying Golden Slash Crescent FX!
+ * 2. MONSTERS: Uses "./Monsters/*.png" facing LEFT toward the Hero in combat!
  */
 
 export const HERO_SPRITE_SHEET_SRC = './charater/Friendly golden knight sprite sheet.png';
@@ -19,11 +19,9 @@ export const FIREBALL_SHEET_SRC = './Monsters/Fireball..png';
  */
 export const KNIGHT_PARTS = {
   head: { x: 592, y: 8, w: 350, h: 343 },
-  // 3 facial expressions (eyebrows + eyes + nose + mouth)
-  faceHappy: { x: 315, y: 378, w: 224, h: 132 },   // Left: Closed-eyes happy/victory ^u^
-  faceNormal: { x: 652, y: 376, w: 230, h: 138 },  // Center: Default cute confident smile
-  faceBattle: { x: 992, y: 376, w: 214, h: 148 },  // Right: Fierce/Attack/Hurt 'o' mouth
-  // Body & limbs
+  faceHappy: { x: 315, y: 378, w: 224, h: 132 },   // Closed-eyes happy/victory ^u^
+  faceNormal: { x: 652, y: 376, w: 230, h: 138 },  // Default cute confident smile
+  faceBattle: { x: 992, y: 376, w: 214, h: 148 },  // Fierce/Attack/Hurt 'o' mouth
   torso: { x: 645, y: 534, w: 231, h: 212 },
   pauldronLeft: { x: 462, y: 563, w: 137, h: 98 },
   pauldronRight: { x: 913, y: 562, w: 139, h: 99 },
@@ -31,15 +29,24 @@ export const KNIGHT_PARTS = {
   gauntletRight: { x: 1155, y: 569, w: 110, h: 135 },
   bootLeft: { x: 582, y: 743, w: 108, h: 101 },
   bootRight: { x: 827, y: 744, w: 116, h: 98 },
-  // Weapons & FX
   sword: { x: 398, y: 883, w: 333, h: 126 },
   slashFx: { x: 896, y: 848, w: 233, h: 167 }
 };
 
 /**
+ * Exact regions inside "Friendly Golden Chibi Knight.png" (1342x1172)
+ * Total character bounds: minX=364, minY=166, maxX=980, maxY=1053 (616x887)
+ */
+const FULL_KNIGHT_BOUNDS = {
+  // Complete head with helmet & big cute face
+  head: { x: 360, y: 162, w: 622, h: 592 },
+  // Connected torso, arms, hands, legs & boots below the helmet
+  body: { x: 470, y: 705, w: 410, h: 352 }
+};
+
+/**
  * Monster Roster mapped directly to "./Monsters/*.png" sprite sheets
- * Each monster defines its sprite sheet path, frame dimensions (fw x fh),
- * and row indices for idle (facing hero / front), attack, and hurt/defeat.
+ * Using Left-Facing combat rows (Row 3) so monsters face the Hero on the left!
  */
 export const ENEMY_ROSTER = [
   {
@@ -50,15 +57,14 @@ export const ENEMY_ROSTER = [
     fw: 16,
     fh: 32,
     cols: 4,
-    idleRow: 0,      // Front menacing march
-    walkLeftRow: 3,  // Facing left toward Hero
-    attackRow: 5,    // Bone toss / lunge row
-    hurtRow: 4,
+    idleRow: 3,      // Facing left toward Hero!
+    attackRow: 5,    // Bone toss / attack animation
+    hurtRow: 3,
     scale: 4.8,
     baseHp: 60,
     baseDamage: 1.0,
     abilityName: 'Bone Slash',
-    abilityDesc: 'Strikes with rusty crypt blades.',
+    abilityDesc: 'Lunges with rusty crypt blades.',
     trait: 'Undead Scout • Weak to 4+ letter words',
     isBoss: false
   },
@@ -70,11 +76,11 @@ export const ENEMY_ROSTER = [
     fw: 16,
     fh: 24,
     cols: 4,
-    idleRow: 0,
-    walkLeftRow: 3,
+    idleRow: 3,
+    idleFrames: [1, 2, 3, 2], // Skip col 0 (closed rock) during walk so legs stay visible!
     attackRow: 4,
     hurtRow: 4,
-    scale: 5.5,
+    scale: 5.6,
     baseHp: 85,
     baseDamage: 1.0,
     abilityName: 'Molten Clamp',
@@ -91,10 +97,9 @@ export const ENEMY_ROSTER = [
     fw: 16,
     fh: 32,
     cols: 4,
-    idleRow: 0,
-    walkLeftRow: 3,
-    attackRow: 5, // Glowing blue spell orb casting animation!
-    hurtRow: 4,
+    idleRow: 3,      // Facing left toward Hero!
+    attackRow: 5,    // Glowing blue spell orb casting animation!
+    hurtRow: 3,
     scale: 4.8,
     baseHp: 110,
     baseDamage: 1.5,
@@ -109,14 +114,13 @@ export const ENEMY_ROSTER = [
     name: 'Malakor’s Shadow Brute & Serpent',
     title: 'FINAL BOSS: Throne of the Demon King',
     src: './Monsters/Shadow Brute..png',
-    companionSrc: './Monsters/Serpent..png', // Flying Dragon Serpent companion!
+    companionSrc: './Monsters/Serpent..png',
     fw: 16,
     fh: 32,
     cols: 4,
-    idleRow: 4,     // Fierce grinning front stance
-    walkLeftRow: 3,
-    attackRow: 5,
-    hurtRow: 3,
+    idleRow: 3,      // Left-facing menacing march toward Hero
+    attackRow: 7,    // Left-facing dark strike row
+    hurtRow: 4,
     scale: 5.2,
     baseHp: 165,
     baseDamage: 1.5,
@@ -126,7 +130,6 @@ export const ENEMY_ROSTER = [
     cursesTiles: 'lock',
     isBoss: true
   },
-  // Encore / Wave 2+ Monsters from ./Monsters/ folder for endless replayability!
   {
     id: 'stone_golem',
     name: 'Ancient Stone Golem',
@@ -135,8 +138,7 @@ export const ENEMY_ROSTER = [
     fw: 16,
     fh: 24,
     cols: 4,
-    idleRow: 0,
-    walkLeftRow: 3,
+    idleRow: 3,      // Left-facing golem with outstretched claws
     attackRow: 4,
     hurtRow: 5,
     scale: 5.6,
@@ -156,9 +158,8 @@ export const ENEMY_ROSTER = [
     fw: 16,
     fh: 24,
     cols: 4,
-    idleRow: 0,
-    walkLeftRow: 3,
-    attackRow: 4,
+    idleRow: 3,      // Left-facing shaman
+    attackRow: 4,    // Tribal mask dance
     hurtRow: 3,
     scale: 5.5,
     baseHp: 130,
@@ -177,10 +178,9 @@ export const ENEMY_ROSTER = [
     fw: 16,
     fh: 32,
     cols: 4,
-    idleRow: 0,
-    walkLeftRow: 3,
+    idleRow: 3,      // Left-facing outstretched arms mummy walk!
     attackRow: 3,
-    hurtRow: 4, // Crumbling bandages animation!
+    hurtRow: 4,      // Crumbling bandages animation!
     scale: 4.8,
     baseHp: 140,
     baseDamage: 1.5,
@@ -198,7 +198,6 @@ export const ENEMY_ROSTER = [
     fh: 32,
     cols: 5,
     idleRow: 0,
-    walkLeftRow: 1,
     attackRow: 1,
     hurtRow: 2,
     scale: 4.6,
@@ -212,9 +211,6 @@ export const ENEMY_ROSTER = [
   }
 ];
 
-/**
- * Image Cache Helper
- */
 const imageCache = new Map();
 export function loadImage(src) {
   if (imageCache.has(src)) {
@@ -234,7 +230,7 @@ export function loadImage(src) {
 }
 
 /**
- * 60 FPS Modular Skeletal Animator for the Friendly Golden Chibi Knight
+ * 60 FPS Calibrated Animator for the Friendly Golden Chibi Knight
  */
 export class HeroSkeletalAnimator {
   constructor(containerEl) {
@@ -250,7 +246,6 @@ export class HeroSkeletalAnimator {
     this.state = 'idle'; // 'idle' | 'attack' | 'hurt' | 'victory'
     this.stateTimer = 0;
     this.startTime = performance.now();
-    this.rafId = null;
 
     this._init();
   }
@@ -269,9 +264,6 @@ export class HeroSkeletalAnimator {
     this._loop();
   }
 
-  /**
-   * Trigger an animation state ('attack', 'hurt', 'victory', 'idle')
-   */
   playState(newState, durationMs = 600) {
     this.state = newState;
     this.stateTimer = performance.now() + durationMs;
@@ -283,56 +275,29 @@ export class HeroSkeletalAnimator {
       this.state = 'idle';
     }
     this._draw(now);
-    this.rafId = requestAnimationFrame(() => this._loop());
-  }
-
-  _drawPart(part, dx, dy, scale = 1, rotationRad = 0, pivotX = 0.5, pivotY = 0.5) {
-    if (!this.sheetImg || !part) return;
-    const ctx = this.ctx;
-    const dw = part.w * scale;
-    const dh = part.h * scale;
-
-    ctx.save();
-    ctx.translate(dx, dy);
-    if (rotationRad !== 0) {
-      ctx.rotate(rotationRad);
-    }
-    ctx.drawImage(
-      this.sheetImg,
-      part.x,
-      part.y,
-      part.w,
-      part.h,
-      -dw * pivotX,
-      -dh * pivotY,
-      dw,
-      dh
-    );
-    ctx.restore();
+    requestAnimationFrame(() => this._loop());
   }
 
   _draw(now) {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-    if (!this.sheetImg) return;
+    if (!this.portraitImg || !this.sheetImg) return;
 
     const t = (now - this.startTime) / 1000;
 
-    // Exact Chibi proportions matching "Friendly Golden Chibi Knight.png":
-    // Body parts scale = 0.26, Big Chibi Head scale = 0.375
-    const bodyS = 0.26;
-    const headS = 0.375;
+    // Scale relative to the 1342x1172 full portrait image (char height 887 * 0.215 = ~190px tall)
+    const fullS = 0.215;
+    // Exact sheet-to-full ratio is 1.7565
+    const sheetS = fullS * 1.7565;
 
-    let rootX = 115;
-    let rootY = 156;
+    let rootX = 112;
+    let groundY = 220;
 
-    // Smooth 60fps breathing & idle motion
-    const breathY = Math.sin(t * 3.5) * 2.5;
-    const headBobY = Math.sin(t * 3.5 - 0.4) * 3.2;
+    const breathY = Math.sin(t * 3.5) * 2.2;
+    const headBobY = Math.sin(t * 3.5 - 0.45) * 3.2;
     let headTilt = Math.sin(t * 1.8) * 0.025;
-    let swordAngle = Math.sin(t * 3.5) * 0.08 - 0.22;
-    let leftArmAngle = Math.sin(t * 3.5) * 0.06;
+    let swordAngle = Math.sin(t * 3.5) * 0.07 - 0.28;
     let showSlashFx = false;
     let slashProgress = 0;
 
@@ -340,139 +305,167 @@ export class HeroSkeletalAnimator {
       const rem = Math.max(0, this.stateTimer - now);
       const p = 1 - rem / 550; // 0..1
       const lunge = Math.sin(Math.min(1, p) * Math.PI);
-      rootX += lunge * 46;
-      rootY -= lunge * 8;
-      headTilt = 0.1 * lunge;
-      swordAngle = -1.15 + Math.min(1, p * 1.65) * 1.65;
+      rootX += lunge * 48;
+      groundY -= lunge * 6;
+      headTilt = 0.09 * lunge;
+      swordAngle = -1.15 + Math.min(1, p * 1.65) * 1.6;
       showSlashFx = p > 0.2 && p < 0.9;
       slashProgress = (p - 0.2) / 0.7;
     } else if (this.state === 'hurt') {
-      const shake = Math.sin(now * 0.06) * 7;
+      const shake = Math.sin(now * 0.065) * 7;
       rootX -= 12 + shake;
-      headTilt = -0.15;
+      headTilt = -0.14;
       swordAngle = -0.55;
     } else if (this.state === 'victory') {
-      const jump = Math.abs(Math.sin(t * 7)) * 12;
-      rootY -= jump;
+      const jump = Math.abs(Math.sin(t * 7.5)) * 13;
+      groundY -= jump;
       swordAngle = -1.05 + Math.sin(t * 10) * 0.22;
     }
 
     // 1. Ground Shadow
     ctx.save();
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.40)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
     ctx.beginPath();
     ctx.ellipse(rootX, 222, 48, 10, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // 2. Boots (Planted below torso tassets)
-    const bootStep = this.state === 'attack' ? 7 : 0;
-    this._drawPart(KNIGHT_PARTS.bootLeft, rootX - 16 - bootStep * 0.3, 206, bodyS);
-    this._drawPart(KNIGHT_PARTS.bootRight, rootX + 18 + bootStep, 206, bodyS);
+    // 2. Draw Connected Lower Body (Torso + Arms + Legs + Boots from Full Portrait)
+    const bodyW = FULL_KNIGHT_BOUNDS.body.w * fullS;
+    const bodyH = FULL_KNIGHT_BOUNDS.body.h * fullS;
+    const bodyCenterX = rootX + 2;
+    const bodyTopY = groundY - bodyH + breathY * 0.5;
 
-    // 3. Back Sword Arm (Viewer's Right — facing the monster)
-    const rightShoulderX = rootX + 26;
-    const rightShoulderY = rootY + 6 + breathY;
+    // 3. Draw Golden Broadsword anchored directly inside the Knight's Right Hand!
+    // In full portrait coords, the right hand wrist is at (+142, +175) from body top-left
+    const handX = bodyCenterX - bodyW * 0.5 + 345 * fullS;
+    const handY = bodyTopY + 180 * fullS;
 
     ctx.save();
-    ctx.translate(rightShoulderX, rightShoulderY);
+    ctx.translate(handX, handY);
     ctx.rotate(swordAngle);
-    // Golden Broadsword extending forward from hand
-    this._drawPart(KNIGHT_PARTS.sword, 48, 14, bodyS * 1.15, 0.06, 0.18, 0.5);
-    // Right Gauntlet gripping hilt
-    this._drawPart(KNIGHT_PARTS.gauntletRight, 14, 16, bodyS * 0.96, -0.15, 0.5, 0.5);
+    const sw = KNIGHT_PARTS.sword.w * (sheetS * 0.65);
+    const sh = KNIGHT_PARTS.sword.h * (sheetS * 0.65);
+    // Position hilt inside the hand so there is zero gap
+    ctx.drawImage(
+      this.sheetImg,
+      KNIGHT_PARTS.sword.x,
+      KNIGHT_PARTS.sword.y,
+      KNIGHT_PARTS.sword.w,
+      KNIGHT_PARTS.sword.h,
+      -sw * 0.14,
+      -sh * 0.52,
+      sw,
+      sh
+    );
     ctx.restore();
 
-    // Right Pauldron (Shoulder Pad)
-    this._drawPart(
-      KNIGHT_PARTS.pauldronRight,
-      rightShoulderX - 2,
-      rightShoulderY - 4,
-      bodyS,
-      swordAngle * 0.3
+    // Draw connected body over the inner sword hilt so the hand naturally grips the sword!
+    ctx.drawImage(
+      this.portraitImg,
+      FULL_KNIGHT_BOUNDS.body.x,
+      FULL_KNIGHT_BOUNDS.body.y,
+      FULL_KNIGHT_BOUNDS.body.w,
+      FULL_KNIGHT_BOUNDS.body.h,
+      bodyCenterX - bodyW * 0.5,
+      bodyTopY,
+      bodyW,
+      bodyH
     );
 
-    // 4. Torso Armor (Chestplate + Tassets)
-    this._drawPart(KNIGHT_PARTS.torso, rootX + 2, rootY + 18 + breathY, bodyS);
+    // 4. Draw Chibi Helmeted Head (with independent bob & tilt!)
+    const headCenterX = rootX;
+    const headCenterY = groundY - bodyH - 44 + headBobY;
 
-    // 5. Front Arm (Viewer's Left — Pauldron & Gauntlet)
-    const leftShoulderX = rootX - 25;
-    const leftShoulderY = rootY + 7 + breathY;
-    this._drawPart(
-      KNIGHT_PARTS.gauntletLeft,
-      leftShoulderX - 7,
-      leftShoulderY + 17,
-      bodyS * 0.96,
-      leftArmAngle
-    );
-    this._drawPart(
-      KNIGHT_PARTS.pauldronLeft,
-      leftShoulderX + 2,
-      leftShoulderY - 4,
-      bodyS,
-      leftArmAngle * 0.4
-    );
-
-    // 6. Chibi Helmeted Head + Swappable Face Expression in Head Local Space!
-    const headX = rootX + 1;
-    const headY = rootY - 44 + headBobY;
-
-    let activeFace = KNIGHT_PARTS.faceNormal;
-    const isBlinking = Math.floor(t * 9) % 32 === 0;
-    if (this.state === 'attack' || this.state === 'hurt') {
-      activeFace = KNIGHT_PARTS.faceBattle;
-    } else if (this.state === 'victory' || isBlinking) {
-      activeFace = KNIGHT_PARTS.faceHappy;
-    }
+    const isBlinking = Math.floor(t * 9) % 34 === 0;
+    const useAlternateFace =
+      this.state === 'attack' ||
+      this.state === 'hurt' ||
+      this.state === 'victory' ||
+      isBlinking;
 
     ctx.save();
-    ctx.translate(headX, headY);
+    ctx.translate(headCenterX, headCenterY);
     ctx.rotate(headTilt);
 
-    // Draw Helmet Head centered at (0, 0)
-    const hw = KNIGHT_PARTS.head.w * headS;
-    const hh = KNIGHT_PARTS.head.h * headS;
-    ctx.drawImage(
-      this.sheetImg,
-      KNIGHT_PARTS.head.x,
-      KNIGHT_PARTS.head.y,
-      KNIGHT_PARTS.head.w,
-      KNIGHT_PARTS.head.h,
-      -hw * 0.5,
-      -hh * 0.5,
-      hw,
-      hh
-    );
+    if (!useAlternateFace) {
+      // Draw the artist's original full-detail head & large cute face from Friendly Golden Chibi Knight.png
+      const fhw = FULL_KNIGHT_BOUNDS.head.w * fullS;
+      const fhh = FULL_KNIGHT_BOUNDS.head.h * fullS;
+      ctx.drawImage(
+        this.portraitImg,
+        FULL_KNIGHT_BOUNDS.head.x,
+        FULL_KNIGHT_BOUNDS.head.y,
+        FULL_KNIGHT_BOUNDS.head.w,
+        FULL_KNIGHT_BOUNDS.head.h,
+        -fhw * 0.5,
+        -fhh * 0.5,
+        fhw,
+        fhh
+      );
+    } else {
+      // Draw blank helmet head from sprite sheet at exact 1.7565 scale + large expressive face!
+      const shw = KNIGHT_PARTS.head.w * sheetS;
+      const shh = KNIGHT_PARTS.head.h * sheetS;
+      ctx.drawImage(
+        this.sheetImg,
+        KNIGHT_PARTS.head.x,
+        KNIGHT_PARTS.head.y,
+        KNIGHT_PARTS.head.w,
+        KNIGHT_PARTS.head.h,
+        -shw * 0.5,
+        -shh * 0.5,
+        shw,
+        shh
+      );
 
-    // Draw Facial Expression inside the exact helmet face opening (+36, +82 in unscaled head coords)
-    const faceScale = headS * 0.64;
-    const fw = activeFace.w * faceScale;
-    const fh = activeFace.h * faceScale;
-    const faceOffsetX = 36 * headS;
-    const faceOffsetY = 82 * headS;
-    ctx.drawImage(
-      this.sheetImg,
-      activeFace.x,
-      activeFace.y,
-      activeFace.w,
-      activeFace.h,
-      faceOffsetX - fw * 0.5,
-      faceOffsetY - fh * 0.5,
-      fw,
-      fh
-    );
+      const activeFace =
+        this.state === 'attack' || this.state === 'hurt'
+          ? KNIGHT_PARTS.faceBattle
+          : KNIGHT_PARTS.faceHappy;
+
+      // Full-size face filling the helmet visor (0.76x of sheetS)
+      const faceScale = sheetS * 0.76;
+      const fw = activeFace.w * faceScale;
+      const fh = activeFace.h * faceScale;
+      const faceOffsetX = 41 * sheetS;
+      const faceOffsetY = 74 * sheetS;
+
+      ctx.drawImage(
+        this.sheetImg,
+        activeFace.x,
+        activeFace.y,
+        activeFace.w,
+        activeFace.h,
+        faceOffsetX - fw * 0.5,
+        faceOffsetY - fh * 0.5,
+        fw,
+        fh
+      );
+    }
     ctx.restore();
 
-    // 7. Golden Slash Crescent Effect on Attack!
+    // 5. Golden Slash Crescent Effect on Attack!
     if (showSlashFx) {
       ctx.save();
       ctx.globalAlpha = Math.sin(slashProgress * Math.PI);
-      this._drawPart(
-        KNIGHT_PARTS.slashFx,
-        rootX + 82 + slashProgress * 48,
-        rootY - 12,
-        bodyS * (1.25 + slashProgress * 0.4),
-        0.12
+      const fxS = sheetS * (0.75 + slashProgress * 0.25);
+      const fxW = KNIGHT_PARTS.slashFx.w * fxS;
+      const fxH = KNIGHT_PARTS.slashFx.h * fxS;
+      const fxX = rootX + 75 + slashProgress * 55;
+      const fxY = groundY - 85;
+      ctx.translate(fxX, fxY);
+      ctx.rotate(0.12);
+      ctx.drawImage(
+        this.sheetImg,
+        KNIGHT_PARTS.slashFx.x,
+        KNIGHT_PARTS.slashFx.y,
+        KNIGHT_PARTS.slashFx.w,
+        KNIGHT_PARTS.slashFx.h,
+        -fxW * 0.5,
+        -fxH * 0.5,
+        fxW,
+        fxH
       );
       ctx.restore();
     }
@@ -538,31 +531,33 @@ export class MonsterSpriteAnimator {
 
     if (!this.monsterConfig || !this.sheetImg) return;
 
-    // Enable crisp pixel-art rendering!
     ctx.imageSmoothingEnabled = false;
 
     const m = this.monsterConfig;
     const t = (now - this.startTime) / 1000;
 
-    // 6.5 FPS classic RPG sprite frame stepping
     const cols = m.cols || 4;
-    const frameIdx = Math.floor(t * 6.5) % cols;
+    const rawStep = Math.floor(t * 6.5);
+    const frameIdx = m.idleFrames
+      ? m.idleFrames[rawStep % m.idleFrames.length]
+      : rawStep % cols;
 
-    let activeRow = m.idleRow || 0;
+    let activeRow = m.idleRow !== undefined ? m.idleRow : 3;
     let offsetX = 0;
     let offsetY = Math.sin(t * 3.2) * 3;
 
     if (this.state === 'attack') {
-      activeRow = m.attackRow !== undefined ? m.attackRow : m.walkLeftRow || 0;
+      activeRow = m.attackRow !== undefined ? m.attackRow : activeRow;
       const rem = Math.max(0, this.stateTimer - now);
       const p = 1 - rem / 550;
-      offsetX = -Math.sin(Math.min(1, p) * Math.PI) * 48; // Lunges left toward Hero
+      offsetX = -Math.sin(Math.min(1, p) * Math.PI) * 52; // Lunges left toward Hero
     } else if (this.state === 'hurt') {
-      activeRow = m.hurtRow !== undefined ? m.hurtRow : m.idleRow || 0;
-      offsetX = 10 + Math.sin(now * 0.08) * 8;
+      activeRow = m.hurtRow !== undefined ? m.hurtRow : activeRow;
+      offsetX = 12 + Math.sin(now * 0.08) * 8;
     }
 
-    const sx = frameIdx * m.fw;
+    const sx = (rawStep % cols) * m.fw;
+    const finalSx = this.state === 'idle' ? frameIdx * m.fw : sx;
     const sy = activeRow * m.fh;
     const scale = m.scale || 4.8;
     const dw = m.fw * scale;
@@ -571,12 +566,15 @@ export class MonsterSpriteAnimator {
     const centerX = 135 + offsetX;
     const bottomY = 216 + offsetY;
 
-    // 1. Ground Shadow
+    // 1. Dramatic Battle Pedestal Shadow & Magic Ring
     ctx.save();
-    ctx.fillStyle = m.isBoss ? 'rgba(220, 38, 38, 0.38)' : 'rgba(0, 0, 0, 0.42)';
+    ctx.fillStyle = m.isBoss ? 'rgba(220, 38, 38, 0.42)' : 'rgba(0, 0, 0, 0.44)';
     ctx.beginPath();
-    ctx.ellipse(centerX, 218, dw * 0.45, 11, 0, 0, Math.PI * 2);
+    ctx.ellipse(centerX, 218, dw * 0.48, 12, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = m.isBoss ? 'rgba(249, 115, 22, 0.65)' : 'rgba(168, 85, 247, 0.38)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
     ctx.restore();
 
     // 2. Optional Boss Flying Companion (Serpent..png)
@@ -587,7 +585,7 @@ export class MonsterSpriteAnimator {
       const cw = 32 * cScale;
       const ch = 32 * cScale;
       const cx = centerX + 26 + Math.cos(t * 2.5) * 14;
-      const cy = 62 + Math.sin(t * 4) * 10;
+      const cy = 64 + Math.sin(t * 4) * 10;
       ctx.drawImage(
         this.companionImg,
         compFrame * 32,
@@ -601,14 +599,16 @@ export class MonsterSpriteAnimator {
       );
     }
 
-    // 3. Draw Monster Sprite Frame
+    // 3. Draw Monster Sprite Frame with subtle dark outline drop-shadow to blend with HD stage
     ctx.save();
     if (this.state === 'hurt') {
-      ctx.filter = 'brightness(2.2) drop-shadow(0 0 10px #ef4444)';
+      ctx.filter = 'brightness(2.3) drop-shadow(0 0 10px #ef4444)';
+    } else {
+      ctx.filter = 'drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65))';
     }
     ctx.drawImage(
       this.sheetImg,
-      sx,
+      finalSx,
       sy,
       m.fw,
       m.fh,

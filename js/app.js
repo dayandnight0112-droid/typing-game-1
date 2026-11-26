@@ -154,9 +154,10 @@ class LexiQuestGame {
       btnPlayAgain: document.getElementById('btn-play-again'),
       btnChangeDiff: document.getElementById('btn-change-difficulty'),
 
-      // Sandbox Simulator Drawer
+      // Sandbox Simulator Modal Controls
       sandboxDrawer: document.getElementById('sandbox-drawer'),
       btnToggleSandbox: document.getElementById('btn-toggle-sandbox'),
+      btnCloseSandbox: document.getElementById('btn-close-sandbox'),
       simScene: document.getElementById('sim-scene'),
       simDictMode: document.getElementById('sim-dict-mode'),
       simLevel: document.getElementById('sim-level'),
@@ -274,10 +275,16 @@ class LexiQuestGame {
       this.dom.startModal.classList.remove('hidden');
     });
 
-    // Sandbox Simulator Controls
+    // Sandbox Simulator Modal Controls
     this.dom.btnToggleSandbox.addEventListener('click', () => {
-      this.dom.sandboxDrawer.classList.toggle('collapsed');
+      this.dom.sandboxDrawer.classList.toggle('hidden');
     });
+
+    if (this.dom.btnCloseSandbox) {
+      this.dom.btnCloseSandbox.addEventListener('click', () => {
+        this.dom.sandboxDrawer.classList.add('hidden');
+      });
+    }
 
     this.dom.btnSendSimInit.addEventListener('click', () => {
       let parsedWords = [];
@@ -300,6 +307,7 @@ class LexiQuestGame {
         }
       };
 
+      this.dom.sandboxDrawer.classList.add('hidden');
       // Dispatch genuine window message event to test the full postMessage listener pipeline
       window.postMessage(initMessage, '*');
     });
@@ -491,7 +499,8 @@ class LexiQuestGame {
       gem: null,
       locked: false,
       plague: false,
-      used: false
+      used: false,
+      dropRows: Math.floor(index / 4) + 1
     }));
     this.stagedTiles = [];
     this.hintTileId = null;
@@ -797,49 +806,76 @@ class LexiQuestGame {
   }
 
   /**
-   * Replenish consumed tiles in the 4x4 grid with smart letter balance
+   * Replenish consumed tiles in the 4x4 grid with authentic Bookworm Gravity Cascade Drop!
    */
   _replenishUsedTiles(spawnNewGem = false) {
     // Unlock any temporary 1-turn petrified tiles
     this.tiles.forEach((t) => {
       if (t.locked) t.locked = false;
+      t.dropRows = 0;
     });
 
-    const usedIndices = this.tiles
-      .map((t, idx) => (t.used ? idx : -1))
-      .filter((idx) => idx !== -1);
+    const totalUsedCount = this.tiles.filter((t) => t.used).length;
     const remainingLetters = this.tiles
       .filter((t) => !t.used)
       .map((t) => t.letter);
 
     const newLetters = dictionaryManager.generateReplacementLetters(
       remainingLetters,
-      usedIndices.length
+      totalUsedCount
     );
 
-    const randomGemIndex =
-      spawnNewGem && usedIndices.length > 0
-        ? usedIndices[Math.floor(Math.random() * usedIndices.length)]
-        : -1;
+    let newLetterCursor = 0;
+    const newlySpawnedSlots = [];
 
-    usedIndices.forEach((gridIdx, i) => {
-      const gem =
-        gridIdx === randomGemIndex
-          ? GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)]
-          : null;
+    // Process each of the 4 columns (col 0..3) independently for true gravity cascade
+    for (let col = 0; col < 4; col++) {
+      const surviving = [];
+      for (let row = 0; row < 4; row++) {
+        const idx = row * 4 + col;
+        const tile = this.tiles[idx];
+        if (!tile.used) {
+          surviving.push({ tile, oldRow: row });
+        }
+      }
 
-      this.tiles[gridIdx] = {
-        id: `tile_${Date.now()}_${gridIdx}`,
-        index: gridIdx,
-        letter: newLetters[i],
-        gem,
-        locked: false,
-        plague: false,
-        used: false
-      };
-    });
+      const missingCount = 4 - surviving.length;
+      if (missingCount === 0) continue;
 
-    if (spawnNewGem) {
+      // 1. Move surviving tiles down to bottom rows (missingCount .. 3)
+      for (let s = 0; s < surviving.length; s++) {
+        const newRow = missingCount + s;
+        const targetIdx = newRow * 4 + col;
+        const { tile, oldRow } = surviving[s];
+        tile.index = targetIdx;
+        tile.dropRows = newRow - oldRow;
+        this.tiles[targetIdx] = tile;
+      }
+
+      // 2. Spawn new replacement tiles in top rows (0 .. missingCount - 1)
+      for (let r = 0; r < missingCount; r++) {
+        const targetIdx = r * 4 + col;
+        const letter = newLetters[newLetterCursor++] || 'e';
+        const newTile = {
+          id: `tile_${Date.now()}_${targetIdx}_${Math.random().toString(36).slice(2, 5)}`,
+          index: targetIdx,
+          letter,
+          gem: null,
+          locked: false,
+          plague: false,
+          used: false,
+          dropRows: missingCount + 1
+        };
+        this.tiles[targetIdx] = newTile;
+        newlySpawnedSlots.push(newTile);
+      }
+    }
+
+    // Attach earned Gem to one of the newly dropped tiles
+    if (spawnNewGem && newlySpawnedSlots.length > 0) {
+      const chosen =
+        newlySpawnedSlots[Math.floor(Math.random() * newlySpawnedSlots.length)];
+      chosen.gem = GEM_TYPES[Math.floor(Math.random() * GEM_TYPES.length)];
       soundManager.playGemSpawn();
     }
 
@@ -1086,6 +1122,11 @@ class LexiQuestGame {
       if (tile.plague) btn.classList.add('plague');
       if (tile.gem) btn.classList.add(`gem-${tile.gem.id}`);
       if (tile.id === this.hintTileId) btn.classList.add('hint-pulse');
+      if (tile.dropRows && tile.dropRows > 0) {
+        btn.classList.add('gravity-drop');
+        btn.style.setProperty('--drop-rows', String(tile.dropRows));
+        tile.dropRows = 0;
+      }
 
       const stat = LETTER_STATS[tile.letter.toLowerCase()] || { dots: 1 };
       let dotsHtml = '';
